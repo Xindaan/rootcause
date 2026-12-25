@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- T-0681 c: Pruefer ausserhalb des Dienstes (bewaesserung.dienst_pruefer).
+         Template wie die Dienst-plist; ./service.sh pruefer-install rendert den Pfad. -->
+    <key>Label</key>
+    <string>de.xindaan.pflanzen-dashboard-pruefer</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/ABSOLUTER/PFAD/ZU/Gardena/.venv/bin/python</string>
+        <string>-m</string>
+        <string>bewaesserung.dienst_pruefer</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/ABSOLUTER/PFAD/ZU/Gardena</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/ABSOLUTER/PFAD/ZU/Gardena/.venv/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>PYTHONPATH</key>
+        <string>/ABSOLUTER/PFAD/ZU/Gardena/backend/src</string>
+    </dict>
+
+    <!-- Alle 15 min; nach dem Aufwachen holt launchd einen verpassten Lauf nach. -->
+    <key>StartInterval</key>
+    <integer>900</integer>
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/ABSOLUTER/PFAD/ZU/Gardena/daten/logs/dienst-pruefer.log</string>
+    <key>StandardErrorPath</key>
+    <string>/ABSOLUTER/PFAD/ZU/Gardena/daten/logs/dienst-pruefer.log</string>
+</dict>
+</plist>
